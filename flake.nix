@@ -35,7 +35,16 @@
 
     # The org flake preset and shared feature/test check builders.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    # Followed by cl-nix-forge for its docs support. This repository has no
+    # documentation site, but keeping orgsite as a top-level input keeps the
+    # lock file to one orgsite revision.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -63,6 +72,7 @@
       cl-cc-bootstrap,
       cl-weave,
       cl-nix-forge,
+      orgsite,
       paredit-cli,
       treefmt-nix,
     }:
@@ -133,11 +143,10 @@
       # runs cannot drift apart.
       timeoutSeconds = testTimeout;
 
-      # No `docs` attribute: unlike cl-cc-ast/cl-cc-bootstrap/cl-cc-type,
-      # this extraction did not stand up an MkDocs Material site (see the
-      # extraction report). `docs = null` (the preset's default) omits the
-      # docs package and its check entirely rather than failing on a missing
-      # docs/mkdocs.yml.
+      # No `docs` attribute: this extraction did not stand up a documentation
+      # site, so the preset's default `docs = null` omits the docs package and
+      # its check entirely. The glossary under docs/src is feature-lint input
+      # only.
 
       # ONE treefmt evaluation drives `nix fmt` and the `checks.formatting`
       # gate, so the formatter and the CI gate can never disagree about what
@@ -159,8 +168,8 @@
             feature-lint = cl.mkFeatureLintCheck {
               src = ./.;
               featureDefinitions = "nix/feature-dependencies.sexp";
-              glossary = "docs/src/reference/glossary.md";
-              glossaryHeadingPrefix = "## ";
+              glossary = "docs/src/reference/glossary.org";
+              glossaryHeadingPrefix = "* ";
               exportSurface = "t/export-surface.txt";
               mode = "strict";
               legacyInternalRefs = "t/legacy-internal-refs.sexp";
