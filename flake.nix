@@ -29,7 +29,7 @@
     # Test-only: cl-weave is the org's test framework, pinned to the release
     # tag in the W1 pinset.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       flake = false;
     };
 
@@ -81,6 +81,7 @@
 
       systems = [
         "x86_64-linux"
+        "aarch64-darwin"
       ];
 
       # cl-cc-cps has a small test suite; the
@@ -143,10 +144,10 @@
       # runs cannot drift apart.
       timeoutSeconds = testTimeout;
 
-      # No `docs` attribute: this extraction did not stand up a documentation
-      # site, so the preset's default `docs = null` omits the docs package and
-      # its check entirely. The glossary under docs/src is feature-lint input
-      # only.
+      docs = {
+        root = ./docs;
+        orgsite = orgsite;
+      };
 
       # ONE treefmt evaluation drives `nix fmt` and the `checks.formatting`
       # gate, so the formatter and the CI gate can never disagree about what

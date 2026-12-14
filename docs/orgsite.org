@@ -1,0 +1,7 @@
+#+TITLE: cl-cc-cps
+#+DESCRIPTION: cl-cc-cps documentation
+#+SITE_URL: https://nerima-lisp.github.io/cl-cc-cps/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cc-cps
+
+- [[file:src/index.org][Home]]
+- [[file:src/reference/glossary.org][Glossary]]

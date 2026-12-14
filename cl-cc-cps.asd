@@ -40,6 +40,7 @@
                (:file "cps-ast-functional")))
 
 (defsystem "cl-cc-cps"
+  :in-order-to ((test-op (test-op "cl-cc-cps/test")))
   :description "CPS transformation for the cl-cc Common Lisp compiler"
   :author "takeokunn <bararararatty@gmail.com>"
   :maintainer "takeokunn <bararararatty@gmail.com>"
